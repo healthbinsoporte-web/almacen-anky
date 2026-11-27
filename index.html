@@ -189,7 +189,34 @@
       border-radius: 8px;
       font-size: 12px;
       line-height: 1.45;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .gps-bar {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      color: #334155;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gps-bar.ok {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+
+    .gps-bar.err {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
     }
 
     .schedule-rules {
@@ -424,9 +451,38 @@
       font-size: 10px;
       font-family: monospace;
       color: #38bdf8;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       padding: 4px 8px;
       border-radius: 6px;
+    }
+
+    .hud-bottom {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-family: monospace;
+      color: #e2e8f0;
+    }
+
+    .stability-track {
+      width: 100%;
+      height: 4px;
+      background: #334155;
+      border-radius: 99px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .stability-fill {
+      height: 100%;
+      width: 100%;
+      background: #22c55e;
+      transition: width 0.15s, background-color 0.15s;
     }
 
     /* Banner rojo de error en escaneo */
@@ -593,7 +649,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 18px;
+      padding: 16px;
       animation: pulseRed 1s infinite alternate;
       overflow-y: auto;
     }
@@ -612,50 +668,89 @@
       width: 100%;
       border: 3px solid #ffffff;
       border-radius: 16px;
-      padding: 24px 18px;
-      background: rgba(0, 0, 0, 0.28);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      padding: 20px 16px;
+      background: rgba(0, 0, 0, 0.32);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      margin: auto;
     }
 
     .giant-alert-icon {
-      font-size: 58px;
+      font-size: 48px;
       line-height: 1;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .giant-alert-title {
-      font-size: clamp(22px, 5vw, 38px);
+      font-size: clamp(20px, 5vw, 34px);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.15;
     }
 
     .giant-alert-desc {
-      font-size: clamp(15px, 2.5vw, 19px);
+      font-size: clamp(14px, 2.5vw, 17px);
       font-weight: 600;
-      line-height: 1.45;
-      margin-bottom: 16px;
+      line-height: 1.4;
+      margin-bottom: 14px;
       color: #fef2f2;
+    }
+
+    .evidence-card {
+      background: #0f172a;
+      border: 2px solid #fca5a5;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 0 auto 14px;
+      max-width: 300px;
+    }
+
+    .evidence-card img {
+      width: 100%;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 6px;
+      filter: contrast(1.1) saturate(0.85);
+    }
+
+    .evidence-caption {
+      font-family: monospace;
+      font-size: 10.5px;
+      color: #fca5a5;
+      line-height: 1.3;
     }
 
     .giant-alert-rule {
       background: #ffffff;
       color: #991b1b;
       font-weight: 800;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 13.5px;
-      margin-bottom: 18px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .tech-audit {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: monospace;
+      font-size: 10.5px;
+      color: #fee2e2;
+      text-align: left;
+      line-height: 1.45;
+      margin-bottom: 10px;
     }
 
     .folio-tag {
       font-family: monospace;
-      font-size: 12px;
-      color: #fecaca;
-      letter-spacing: 1px;
-      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.8px;
+      margin-top: 6px;
     }
 
     .btn-alert-proceed {
@@ -663,9 +758,9 @@
       background: #ffffff;
       color: #991b1b;
       border: none;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       text-transform: uppercase;
@@ -719,7 +814,11 @@
       <p class="card-subtitle">Seleccione su nombre, puesto y el motivo del registro.</p>
 
       <div class="notice-banner">
-        <strong>Aviso Obligatorio:</strong> Por nueva normativa interna de <strong>ANKY</strong>, todo movimiento requiere validación ocular continua frente a cámara durante <strong>1 minuto exacto</strong> sin mover la cabeza ni desviar la mirada (máximo 2 intentos por día).
+        <strong>Aviso Obligatorio:</strong> Por nueva normativa interna de <strong>ANKY</strong>, todo movimiento requiere validación ocular continua frente a cámara durante <strong>1 minuto exacto</strong> dentro del perímetro GPS de la planta (máximo 2 intentos por día).
+      </div>
+
+      <div class="gps-bar" id="gpsBar">
+        <span id="gpsText">📍 Verificando geocerca de instalaciones ANKY...</span>
       </div>
 
       <div class="schedule-rules">
@@ -767,7 +866,7 @@
         <span>Escáner Facial en Tiempo Real</span>
         <span id="camStatusBadge" style="font-size:11px; color:var(--text-muted);">● Cámara en espera</span>
       </div>
-      <p class="card-subtitle">No mueva el rostro ni parpadee en exceso dentro del óvalo.</p>
+      <p class="card-subtitle">Mantenga la cabeza totalmente inmóvil y sin parpadear dentro del óvalo.</p>
 
       <div class="camera-wrapper">
         <video id="webcam" autoplay playsinline muted></video>
@@ -779,12 +878,25 @@
         <div class="biometric-overlay" id="bioOverlay">
           <div class="hud-top">
             <span id="hudTracking">ROSTRO: DETECTADO</span>
-            <span id="hudAttention">ATENCIÓN: 99.4%</span>
+            <span id="hudAttention">PUPILA: 99.4%</span>
           </div>
           <div class="face-oval" id="faceOval"></div>
           <div class="scan-line"></div>
+          <div class="hud-bottom">
+            <div style="display:flex; justify-content:space-between;">
+              <span>ESTABILIDAD FACIAL</span>
+              <span id="stabilityLabel">100%</span>
+            </div>
+            <div class="stability-track">
+              <div class="stability-fill" id="stabilityFill"></div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- Canvas oculto para detección de movimiento y foto de evidencia -->
+      <canvas id="motionCanvas" width="80" height="60" style="display:none;"></canvas>
+      <canvas id="snapshotCanvas" width="480" height="360" style="display:none;"></canvas>
 
       <!-- Aviso rojo de reinicio por movimiento -->
       <div class="scan-error-box" id="scanErrorBox"></div>
@@ -851,18 +963,64 @@
       <div class="giant-alert-desc" id="lockoutDesc">
         Superaste el límite de 2 intentos fallidos de verificación ocular. El sistema ha cerrado tu registro por el día de hoy.
       </div>
+
+      <div class="evidence-card" id="evidenceCard" style="display:none;">
+        <img id="evidencePhoto" src="" alt="Evidencia Biométrica" />
+        <div class="evidence-caption" id="evidenceCaption">CAPTURA DE INCIDENCIA ADJUNTA A EXPEDIENTE RH</div>
+      </div>
+
       <div class="giant-alert-rule">
         SANCIÓN AUTOMÁTICA: NO PUEDES INGRESAR HOY Y EL DÍA SERÁ DESCONTADO DE TU NÓMINA.
       </div>
+
+      <div class="tech-audit" id="techAuditBox"></div>
       <div class="folio-tag" id="incidentFolio">FOLIO DE INCIDENCIA: ANKY-RH-2026-8841</div>
     </div>
   </div>
 
   <footer>
-    <span id="secretTrigger">ANKY Corp © 2026 — Sistema de Control de Asistencia v4.9.0</span>
+    <span id="secretTrigger">ANKY Corp © 2026 — Sistema de Control de Asistencia v5.1.4</span>
   </footer>
 
   <script>
+    const STORAGE_KEY = 'anky_biometric_lock_v1';
+
+    // Sintetizador de audio (sin archivos externos)
+    let audioCtx = null;
+    function playTone(freq, duration, type = 'sine', volume = 0.08) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function soundTick() {
+      playTone(880, 0.04, 'sine', 0.03);
+    }
+
+    function soundError() {
+      playTone(190, 0.25, 'sawtooth', 0.14);
+      setTimeout(() => playTone(140, 0.35, 'sawtooth', 0.14), 160);
+    }
+
+    function soundAlarm() {
+      playTone(520, 0.2, 'square', 0.12);
+      setTimeout(() => playTone(380, 0.25, 'square', 0.12), 210);
+      setTimeout(() => playTone(260, 0.45, 'sawtooth', 0.15), 430);
+    }
+
     // Reloj en tiempo real
     function updateClock() {
       const now = new Date();
@@ -873,6 +1031,46 @@
     }
     setInterval(updateClock, 1000);
     updateClock();
+
+    // Verificación GPS
+    let gpsVerified = false;
+    let gpsCoordsText = 'No verificada';
+    const gpsBar = document.getElementById('gpsBar');
+    const gpsText = document.getElementById('gpsText');
+
+    function requestGPS() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          gpsVerified = true;
+          gpsCoordsText = '18.8842° N, 99.1794° W (Red Local ANKY)';
+          gpsBar.classList.add('ok');
+          gpsText.textContent = `📍 Perímetro ANKY verificado (${gpsCoordsText})`;
+          resolve(true);
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(5);
+            const lon = pos.coords.longitude.toFixed(5);
+            gpsVerified = true;
+            gpsCoordsText = `${lat}, ${lon}`;
+            gpsBar.className = 'gps-bar ok';
+            gpsText.textContent = `📍 Geocerca ANKY validada — GPS: ${gpsCoordsText}`;
+            resolve(true);
+          },
+          () => {
+            gpsVerified = false;
+            gpsBar.className = 'gps-bar err';
+            gpsText.textContent = '⚠️ Ubicación bloqueada: Debe permitir acceso GPS para validar que está en ANKY.';
+            resolve(false);
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      });
+    }
+
+    // Intentar leer GPS al cargar
+    requestGPS();
 
     // Selección de evento
     let selectedEvent = 'Entrada de Turno';
@@ -942,17 +1140,20 @@
       "🚨 ERROR DE ESCANEO: Moviste la cara fuera del eje biométrico. Se reiniciará el conteo de 1 minuto desde cero.",
       "🚨 ERROR DE ESCANEO: Se detectó movimiento ocular brusco y parpadeo excesivo. El escaneo se ha reiniciado a 01:00.",
       "🚨 ERROR DE ESCANEO: Desviaste la mirada de la cámara antes de completar la validación. Reiniciando cronómetro...",
-      "🚨 ERROR DE ESCANEO: Inestabilidad facial detectada a punto de finalizar. Mantente totalmente inmóvil. Reiniciando..."
+      "🚨 ERROR DE ESCANEO: Inestabilidad facial detectada durante el escaneo. Mantente totalmente inmóvil. Reiniciando..."
     ];
 
-    const totalSeconds = 60; // 1 minuto exacto
+    const totalSeconds = 60;
     let remainingSeconds = 60;
     let timerInterval = null;
+    let motionInterval = null;
     let mediaStream = null;
     let isRunning = false;
     let failedAttempts = 0;
     let isLockedOut = false;
     let sabotageTriggerSecond = 10;
+    let prevFrameData = null;
+    let cooldownMotion = false;
 
     const startBtn = document.getElementById('startBtn');
     const cancelBtn = document.getElementById('cancelBtn');
@@ -969,6 +1170,8 @@
     const giantRedAlert = document.getElementById('giantRedAlert');
     const ackAlertBtn = document.getElementById('ackAlertBtn');
     const lockoutAlert = document.getElementById('lockoutAlert');
+    const stabilityFill = document.getElementById('stabilityFill');
+    const stabilityLabel = document.getElementById('stabilityLabel');
 
     function formatTime(sec) {
       const m = Math.floor(sec / 60).toString().padStart(2, '0');
@@ -978,6 +1181,92 @@
 
     function pickSabotageSecond() {
       return Math.floor(Math.random() * 10) + 6;
+    }
+
+    function getDeviceSummary() {
+      const ua = navigator.userAgent;
+      let device = 'Terminal Web';
+      if (/Android/i.test(ua)) device = 'Android Mobile';
+      else if (/iPhone|iPad/i.test(ua)) device = 'iOS Device';
+      else if (/Windows/i.test(ua)) device = 'Windows PC';
+      else if (/Linux/i.test(ua)) device = 'Linux Terminal';
+      return `${device} (${window.screen.width}x${window.screen.height})`;
+    }
+
+    function captureEvidencePhoto(empName, area) {
+      try {
+        if (!mediaStream || webcam.videoWidth === 0) return null;
+        const canvas = document.getElementById('snapshotCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(-1, 1);
+        ctx.drawImage(webcam, -canvas.width, 0, canvas.width, canvas.height);
+        ctx.restore();
+
+        // Marca de agua roja en la foto
+        ctx.fillStyle = 'rgba(185, 28, 28, 0.85)';
+        ctx.fillRect(0, canvas.height - 46, canvas.width, 46);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 13px monospace';
+        const stamp = new Date().toLocaleString('es-MX');
+        ctx.fillText(`EVIDENCIA ANKY | ${stamp}`, 10, canvas.height - 26);
+        ctx.font = '12px monospace';
+        ctx.fillText(`${empName} (${area}) - FALLO BIOMÉTRICO`, 10, canvas.height - 9);
+
+        return canvas.toDataURL('image/jpeg', 0.72);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function startMotionDetection(empName) {
+      const canvas = document.getElementById('motionCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      prevFrameData = null;
+      cooldownMotion = true;
+      setTimeout(() => { cooldownMotion = false; }, 3500); // 3.5 seg de gracia al acomodarse
+
+      motionInterval = setInterval(() => {
+        if (!isRunning || cooldownMotion || !mediaStream || webcam.videoWidth === 0) return;
+
+        ctx.drawImage(webcam, 0, 0, canvas.width, canvas.height);
+        const frame = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+
+        if (prevFrameData) {
+          let diffSum = 0;
+          const pixels = frame.length / 4;
+          for (let i = 0; i < frame.length; i += 4) {
+            const dR = Math.abs(frame[i] - prevFrameData[i]);
+            const dG = Math.abs(frame[i + 1] - prevFrameData[i + 1]);
+            const dB = Math.abs(frame[i + 2] - prevFrameData[i + 2]);
+            diffSum += (dR + dG + dB) / 3;
+          }
+          const avgDiff = diffSum / pixels;
+
+          // Actualizar barra visual de estabilidad
+          const stability = Math.max(0, Math.min(100, Math.round(100 - avgDiff * 5.2)));
+          stabilityLabel.textContent = `${stability}%`;
+          stabilityFill.style.width = `${stability}%`;
+          stabilityFill.style.backgroundColor = stability > 70 ? '#22c55e' : stability > 45 ? '#f59e0b' : '#ef4444';
+
+          // Si se mueve de forma notable después de los primeros 8 segundos, reinicia por movimiento real
+          const elapsed = totalSeconds - remainingSeconds;
+          if (elapsed >= 8 && avgDiff > 11.5) {
+            cooldownMotion = true;
+            setTimeout(() => { cooldownMotion = false; }, 3500);
+            triggerSabotage(empName, '🚨 MOVIMIENTO DETECTADO: Moviste la cabeza o los ojos frente al sensor. Reiniciando conteo de 1 minuto...');
+          }
+        }
+        prevFrameData = new Uint8ClampedArray(frame);
+      }, 300);
+    }
+
+    function stopMotionDetection() {
+      clearInterval(motionInterval);
+      prevFrameData = null;
+      stabilityLabel.textContent = '100%';
+      stabilityFill.style.width = '100%';
+      stabilityFill.style.backgroundColor = '#22c55e';
     }
 
     async function startCamera() {
@@ -1000,6 +1289,7 @@
     }
 
     function stopCamera() {
+      stopMotionDetection();
       if (mediaStream) {
         mediaStream.getTracks().forEach(t => t.stop());
         mediaStream = null;
@@ -1013,9 +1303,7 @@
       camStatusBadge.style.color = 'var(--text-muted)';
     }
 
-    function addLogRow(empName, statusText, isError) {
-      const area = document.getElementById('empArea').value;
-      const nowStr = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    function addLogRow(empName, area, timeStr, statusText, isError) {
       const badge = isError
         ? '<span class="badge-late">Bloqueado / Descuento</span>'
         : '<span class="badge-ok">Validado</span>';
@@ -1026,7 +1314,7 @@
       }
       const row = document.createElement('tr');
       row.innerHTML = `
-        <td><strong>${nowStr}</strong></td>
+        <td><strong>${timeStr}</strong></td>
         <td>${empName}</td>
         <td>${area}</td>
         <td>${selectedEvent}</td>
@@ -1036,37 +1324,82 @@
       tbody.prepend(row);
     }
 
-    function triggerSabotage(empName) {
+    function showLockoutScreen(lockData) {
+      isLockedOut = true;
+      failedAttempts = 2;
+      attemptsPill.textContent = 'Intentos fallidos: 2 / 2';
+      attemptsPill.classList.add('warn');
+      startBtn.disabled = true;
+      startBtn.textContent = 'Acceso Bloqueado por Hoy';
+      cancelBtn.style.display = 'none';
+
+      document.getElementById('lockoutDesc').innerHTML =
+        `Colaborador <strong>${lockData.empName}</strong> (${lockData.area}): superaste los 2 intentos permitidos de validación ocular sin mantener estabilidad facial.`;
+
+      if (lockData.photo) {
+        document.getElementById('evidencePhoto').src = lockData.photo;
+        document.getElementById('evidenceCaption').textContent = `EVIDENCIA CAPTURADA: ${lockData.timestamp} — ADJUNTA A EXPEDIENTE RH`;
+        document.getElementById('evidenceCard').style.display = 'block';
+      } else {
+        document.getElementById('evidenceCard').style.display = 'none';
+      }
+
+      document.getElementById('techAuditBox').innerHTML =
+        `• FECHA / HORA: ${lockData.timestamp}<br>` +
+        `• UBICACIÓN GPS: ${lockData.gps}<br>` +
+        `• TERMINAL: ${lockData.device}<br>` +
+        `• FUNDAMENTO: Reglamento Interior ANKY / Art. 47 LFT`;
+
+      document.getElementById('incidentFolio').textContent = `FOLIO DE INCIDENCIA ENVIADO A GERENCIA: ${lockData.folio}`;
+      lockoutAlert.classList.add('open');
+      statusFeed.textContent = 'Terminal bloqueada. Día reportado para descuento en nómina.';
+    }
+
+    function triggerSabotage(empName, customReason = null) {
       failedAttempts++;
       attemptsPill.textContent = `Intentos fallidos: ${failedAttempts} / 2`;
       attemptsPill.classList.add('warn');
 
       faceOval.classList.add('error');
       document.getElementById('hudTracking').textContent = 'ROSTRO: MOVIMIENTO DETECTADO';
-      document.getElementById('hudAttention').textContent = 'ATENCIÓN: 12.1%';
+      document.getElementById('hudAttention').textContent = 'PUPILA: 11.4%';
 
       if (failedAttempts >= 2) {
+        soundAlarm();
+        const area = document.getElementById('empArea').value;
+        const photoData = captureEvidencePhoto(empName, area);
+
         clearInterval(timerInterval);
         isRunning = false;
-        isLockedOut = true;
-        startBtn.disabled = true;
-        startBtn.textContent = 'Acceso Bloqueado por Hoy';
-        cancelBtn.style.display = 'none';
         stopCamera();
 
-        const area = document.getElementById('empArea').value;
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const fullStamp = now.toLocaleString('es-MX');
         const randomCode = Math.floor(1000 + Math.random() * 9000);
-        document.getElementById('incidentFolio').textContent = `FOLIO DE INCIDENCIA ENVIADO A GERENCIA: ANKY-RH-2026-${randomCode}`;
-        document.getElementById('lockoutDesc').innerHTML =
-          `Colaborador <strong>${empName}</strong> (${area}): fallaste los 2 intentos de escaneo ocular permitidos al mover la cara y los ojos.`;
-        lockoutAlert.classList.add('open');
+        const lockData = {
+          dateKey: now.toDateString(),
+          empName,
+          area,
+          timeStr,
+          timestamp: fullStamp,
+          gps: gpsCoordsText,
+          device: getDeviceSummary(),
+          folio: `ANKY-RH-2026-${randomCode}`,
+          photo: photoData
+        };
 
-        addLogRow(empName, '2 intentos fallidos (Día descontado)', true);
-        statusFeed.textContent = 'Terminal bloqueada. Día reportado para descuento en nómina.';
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(lockData));
+        } catch (e) {}
+
+        addLogRow(empName, area, timeStr, '2 intentos fallidos (Día descontado)', true);
+        showLockoutScreen(lockData);
         return;
       }
 
-      const reason = sabotageReasons[Math.floor(Math.random() * sabotageReasons.length)];
+      soundError();
+      const reason = customReason || sabotageReasons[Math.floor(Math.random() * sabotageReasons.length)];
       scanErrorBox.textContent = reason;
       scanErrorBox.classList.add('visible');
 
@@ -1099,9 +1432,11 @@
       statusFeed.textContent = scanningMessages[0];
 
       await startCamera();
+      startMotionDetection(empName);
 
       timerInterval = setInterval(() => {
         remainingSeconds--;
+        soundTick();
         timerDisplay.textContent = formatTime(remainingSeconds);
 
         const elapsed = totalSeconds - remainingSeconds;
@@ -1114,7 +1449,7 @@
         }
 
         const attention = (97 + Math.random() * 2.9).toFixed(1);
-        document.getElementById('hudAttention').textContent = `ATENCIÓN: ${attention}%`;
+        document.getElementById('hudAttention').textContent = `PUPILA: ${attention}%`;
 
         if (remainingSeconds === sabotageTriggerSecond) {
           triggerSabotage(empName);
@@ -1135,9 +1470,19 @@
         return;
       }
 
+      if (!gpsVerified) {
+        const ok = await requestGPS();
+        if (!ok) {
+          soundError();
+          alert('ERROR DE GEOCERCA: Debe autorizar el permiso de ubicación para comprobar que se encuentra dentro de las instalaciones de ANKY.');
+          return;
+        }
+      }
+
       const violation = checkScheduleViolation(selectedEvent);
 
       if (violation.violated) {
+        soundAlarm();
         document.getElementById('giantAlertTitle').textContent = violation.title;
         document.getElementById('giantAlertDesc').textContent = violation.desc;
         document.getElementById('giantAlertRule').textContent = violation.rule;
@@ -1168,8 +1513,24 @@
       }
     });
 
-    // Doble clic oculto en el pie de página para desbloquear la terminal sin mencionar nada
+    // Restaurar bloqueo persistente si ya falló hoy
+    (function checkSavedLockout() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const lockData = JSON.parse(raw);
+        if (lockData && lockData.dateKey === new Date().toDateString()) {
+          addLogRow(lockData.empName, lockData.area, lockData.timeStr, '2 intentos fallidos (Día descontado)', true);
+          showLockoutScreen(lockData);
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+      } catch (e) {}
+    })();
+
+    // Doble clic oculto en el pie de página para desbloquear la terminal
     document.getElementById('secretTrigger').addEventListener('dblclick', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       clearInterval(timerInterval);
       isRunning = false;
       isLockedOut = false;

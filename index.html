@@ -101,7 +101,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
       <div>
         <h2 class="text-sm font-semibold text-slate-900">Captura Rápida e Inteligente (Evidence ERP + Vales Yautepec + Piso)</h2>
-        <p class="text-xs text-slate-500">Lee PDFs de Evidence o sube las fotos de vales de salida de Yautepec para extraer materiales automáticamente.</p>
+        <p class="text-xs text-slate-500">Lee PDFs de Evidence o sube las fotos de vales de salida de Yautepec con catálogo estandarizado.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <label class="cursor-pointer bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-3.5 py-2 rounded-lg flex items-center gap-2 shadow-sm transition">
@@ -368,7 +368,7 @@
       </div>
     </section>
 
-    <!-- VISTA 5: CONSUMOS DE YAUTEPEC (LECTURA AUTOMÁTICA DE VALES DE SALIDA ESCRITOS A MANO) -->
+    <!-- VISTA 5: CONSUMOS DE YAUTEPEC (CON CATÁLOGO ESTANDARIZADO Y UNIFICADOR AUTOMÁTICO) -->
     <section id="view-yautepec" class="hidden space-y-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="yautepecKpis"></div>
 
@@ -377,19 +377,25 @@
           <div>
             <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
-              Consumos de Almacén Yautepec (Vales de Salida de Material)
+              Consumos de Almacén Yautepec (Vales de Salida Estandarizados)
             </h3>
             <p class="text-xs text-slate-500 mt-0.5">
-              Descarga las fotos de WhatsApp que envía Marco, selecciona la fecha del reporte y súbelas. El sistema leerá la hoja automáticamente y sumará todo en las tablas de control diario y acumulado.
+              Usa el catálogo desplegable de consumibles y solicitantes para capturar en segundos sin duplicar nombres ni unidades.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="exportYautepecCSV()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium px-3 py-2 rounded-lg flex items-center gap-1.5">
-              <i data-lucide="download" class="w-4 h-4"></i> Exportar Excel (CSV)
+            <button onclick="standardizeAllExistingYautepec()" title="Unifica nombres repetidos y unidades (LITROS -> LITRO, discos, soldaduras, solicitantes)" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-semibold px-3 py-2 rounded-lg flex items-center gap-1.5 transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Unificar / Limpiar Historial
             </button>
-            <button onclick="openYautepecModal()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium px-3 py-2 rounded-lg flex items-center gap-1.5">
-              <i data-lucide="plus" class="w-4 h-4"></i> Captura Manual Vale
+            <button onclick="openCatalogManagerModal()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium px-3 py-2 rounded-lg flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-4 h-4"></i> Catálogo Ítems
+            </button>
+            <button onclick="exportYautepecCSV()" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-medium px-3 py-2 rounded-lg flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i> Exportar Excel
+            </button>
+            <button onclick="openYautepecModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i> Captura Rápida Vale
             </button>
           </div>
         </div>
@@ -444,7 +450,7 @@
               <th class="py-3 px-4">Fecha</th>
               <th class="py-3 px-4">Folio Vale</th>
               <th class="py-3 px-4">Cant. / Unidad</th>
-              <th class="py-3 px-4">Material Consumido</th>
+              <th class="py-3 px-4">Material Consumido (Estandarizado)</th>
               <th class="py-3 px-4">Solicitante</th>
               <th class="py-3 px-4">Proyecto / Commex</th>
               <th class="py-3 px-4">Hoja Original</th>
@@ -457,9 +463,14 @@
 
       <!-- SUB-VISTA B: TABLA DE CONTROL TOTAL ACUMULADO POR MATERIAL -->
       <div id="yautepecTotalView" class="hidden bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
-        <div class="px-4 py-3 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-800">Resumen Total de Consumibles Yautepec (Agrupado y Sumado Automáticamente)</span>
-          <span class="text-[11px] text-slate-500">Ideal para descargar salidas en Evidence ERP</span>
+        <div class="px-4 py-3 border-b border-slate-100 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-slate-800 block">Resumen Total de Consumibles Yautepec (Agrupado y Sumado Automáticamente)</span>
+            <span class="text-[11px] text-slate-500">Agrupa variantes equivalentes para descargar salidas limpias en Evidence ERP.</span>
+          </div>
+          <button onclick="copyYautepecTotalSummary()" class="text-xs bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg font-medium">
+            📋 Copiar Lista Total
+          </button>
         </div>
         <table class="w-full text-left border-collapse">
           <thead>
@@ -515,6 +526,10 @@
 
   </main>
 
+  <!-- DATALISTS GLOBALES PARA AUTOCOMPLETADO INSTANTÁNEO EN CONSUMOS YAUTEPEC -->
+  <datalist id="yauCatalogDatalist"></datalist>
+  <datalist id="yauSolicitantesDatalist"></datalist>
+
   <!-- NAVEGACIÓN INFERIOR MÓVIL -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex justify-around py-2 z-30 text-[10px] text-slate-500">
     <button onclick="switchTab('dashboard')" class="flex flex-col items-center gap-0.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i>Inicio</button>
@@ -543,13 +558,42 @@
     <img id="lightboxImageEl" src="" alt="Evidencia fotográfica" class="max-w-full max-h-[82vh] rounded-xl shadow-2xl border border-slate-700 object-contain bg-black" />
   </div>
 
-  <!-- MODAL: REVISAR / CONFIRMAR VALE DE SALIDA DE YAUTEPEC -->
+  <!-- MODAL: GESTIÓN DEL CATÁLOGO ESTANDARIZADO DE YAUTEPEC -->
+  <div id="catalogManagerModal" class="hidden fixed inset-0 z-[60] modal-bg flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-slate-200 my-6 max-h-[90vh] overflow-y-auto space-y-4 text-xs">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Catálogo Estandarizado de Consumibles Yautepec</h3>
+          <p class="text-slate-500">Agrega o edita artículos oficiales para que aparezcan en la lista desplegable y no tengas que escribirlos.</p>
+        </div>
+        <button onclick="closeModal('catalogManagerModal')" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+
+      <form onsubmit="addNewCatalogItem(event)" class="grid grid-cols-12 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <input type="text" id="newCatItemName" required placeholder="Nombre estándar (Ej. DISCO DE CORTE 4 1/2 X 1/8 X 7/8)" class="col-span-7 border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-semibold uppercase" />
+        <select id="newCatItemUnit" class="col-span-3 border border-slate-300 rounded-lg px-2 py-1.5 bg-white font-semibold">
+          <option value="PZA">PZA</option>
+          <option value="LITRO">LITRO</option>
+          <option value="ROLLO">ROLLO</option>
+          <option value="PAR">PAR</option>
+          <option value="JUEGO">JUEGO</option>
+          <option value="KG">KG</option>
+          <option value="METRO">METRO</option>
+        </select>
+        <button type="submit" class="col-span-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg px-2 py-1.5">+ Agregar</button>
+      </form>
+
+      <div id="catalogListContainer" class="divide-y divide-slate-100 max-h-80 overflow-y-auto border border-slate-200 rounded-xl"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: REVISAR / CONFIRMAR VALE DE SALIDA DE YAUTEPEC (CON SELECTOR RÁPIDO Y AUTOCOMPLETADO) -->
   <div id="yautepecModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-5xl w-full p-6 shadow-xl border border-slate-200 my-6 max-h-[94vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <div>
           <h3 class="text-base font-bold text-slate-900">Vale de Salida de Material — Almacén Yautepec</h3>
-          <p class="text-xs text-slate-500">Verifica los datos extraídos de la letra de Marco, gira la imagen si llegó acostada y guarda para sumar al control diario.</p>
+          <p class="text-xs text-slate-500">Elige el solicitante y los consumibles desde el selector desplegable para capturar rápido y sin duplicados.</p>
         </div>
         <button onclick="closeModal('yautepecModal')" class="text-slate-400 hover:text-slate-700">✕</button>
       </div>
@@ -561,7 +605,7 @@
             <div class="flex gap-1">
               <button type="button" onclick="rotateYautepecPhoto(-90)" class="bg-white border border-slate-300 hover:bg-slate-100 px-2 py-1 rounded text-[11px] font-medium" title="Girar 90° Izquierda">↺ 90°</button>
               <button type="button" onclick="rotateYautepecPhoto(90)" class="bg-white border border-slate-300 hover:bg-slate-100 px-2 py-1 rounded text-[11px] font-medium" title="Girar 90° Derecha">↻ 90°</button>
-              <button type="button" onclick="reRunYautepecOcr()" class="bg-indigo-600 text-white hover:bg-indigo-700 px-2.5 py-1 rounded text-[11px] font-semibold">Re-leer Texto</button>
+              <button type="button" onclick="reRunYautepecOcr(event)" class="bg-indigo-600 text-white hover:bg-indigo-700 px-2.5 py-1 rounded text-[11px] font-semibold">Re-leer Texto</button>
             </div>
           </div>
 
@@ -586,7 +630,7 @@
             </div>
             <div>
               <label class="font-semibold text-slate-700 block mb-1">Folio del Vale (No. Rojo) *</label>
-              <input type="text" id="yauFolio" required placeholder="Ej. 544, 545, 546, 547" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-bold text-red-700" />
+              <input type="text" id="yauFolio" required placeholder="Ej. 574, 575, 576" class="w-full border border-slate-300 rounded-lg px-3 py-2 font-bold text-red-700" />
             </div>
             <div>
               <label class="font-semibold text-slate-700 block mb-1">Área / Almacén</label>
@@ -596,8 +640,8 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="font-semibold text-slate-700 block mb-1">Nombre del Solicitante *</label>
-              <input type="text" id="yauSolicitante" required placeholder="Ej. Juan García Cruz, Abimael Antunes..." class="w-full border border-slate-300 rounded-lg px-3 py-2 font-semibold" />
+              <label class="font-semibold text-slate-700 block mb-1">Solicitante (Selecciona o escribe) *</label>
+              <input type="text" id="yauSolicitante" list="yauSolicitantesDatalist" required placeholder="Escribe 2 letras o despliega lista..." class="w-full border border-slate-300 rounded-lg px-3 py-2 font-semibold uppercase" />
             </div>
             <div>
               <label class="font-semibold text-slate-700 block mb-1">Commex o Proyecto</label>
@@ -605,22 +649,28 @@
             </div>
           </div>
 
-          <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-            <span class="text-[10px] font-bold uppercase text-slate-500 block mb-1.5">Atajos de Consumibles Frecuentes Yautepec (1 clic para agregar):</span>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="addYauItemRow({cantidad: 1, unidad: 'PZA', descripcion: 'Soldadura 7018 - 1/8'})" class="text-[11px] bg-white hover:bg-indigo-50 border border-slate-300 px-2 py-1 rounded font-medium">+ Soldadura 7018 - 1/8</button>
-              <button type="button" onclick="addYauItemRow({cantidad: 1, unidad: 'PZA', descripcion: 'Soldadura 7018 - 5/32'})" class="text-[11px] bg-white hover:bg-indigo-50 border border-slate-300 px-2 py-1 rounded font-medium">+ Soldadura 7018 - 5/32</button>
-              <button type="button" onclick="addYauItemRow({cantidad: 1, unidad: 'PZA', descripcion: 'Spray Antichispas'})" class="text-[11px] bg-white hover:bg-indigo-50 border border-slate-300 px-2 py-1 rounded font-medium">+ Spray Antichispas</button>
-              <button type="button" onclick="addYauItemRow({cantidad: 1, unidad: 'PZA', descripcion: 'Vidrio claro para careta de soldador'})" class="text-[11px] bg-white hover:bg-indigo-50 border border-slate-300 px-2 py-1 rounded font-medium">+ Vidrio claro careta</button>
-              <button type="button" onclick="addYauItemRow({cantidad: 1, unidad: 'PZA', descripcion: 'Vidrio oscuro del #11'})" class="text-[11px] bg-white hover:bg-indigo-50 border border-slate-300 px-2 py-1 rounded font-medium">+ Vidrio oscuro #11</button>
-              <button type="button" onclick="addYauItemRow({cantidad: 1, unidad: 'PAR', descripcion: 'Par de filtros para mascarilla'})" class="text-[11px] bg-white hover:bg-indigo-50 border border-slate-300 px-2 py-1 rounded font-medium">+ Filtros mascarilla</button>
+          <!-- Selector Rápido del Catálogo Oficial (1 clic para agregar cualquier material estandarizado) -->
+          <div class="bg-indigo-50/70 p-3 rounded-xl border border-indigo-200 space-y-2">
+            <label class="text-[11px] font-bold text-indigo-950 block">⚡ Agregar Rápido desde Catálogo Estandarizado:</label>
+            <div class="grid grid-cols-12 gap-2">
+              <select id="quickCatalogSelect" class="col-span-8 border border-indigo-300 rounded-lg px-2.5 py-1.5 bg-white font-semibold text-slate-800 text-xs"></select>
+              <input type="number" step="any" id="quickCatalogQty" value="1" min="0.01" class="col-span-2 border border-indigo-300 rounded-lg px-2 py-1.5 bg-white font-bold text-center" />
+              <button type="button" onclick="addSelectedCatalogItem()" class="col-span-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg px-2 py-1.5">+ Añadir</button>
+            </div>
+            <div class="flex flex-wrap gap-1 pt-1">
+              <button type="button" onclick="addYauItemRow({cantidad: 10, unidad: 'PZA', descripcion: 'SOLDADURA 7018 - 1/8'})" class="text-[10px] bg-white hover:bg-indigo-100 border border-slate-300 px-2 py-0.5 rounded font-semibold">+10 Sold. 7018 1/8</button>
+              <button type="button" onclick="addYauItemRow({cantidad: 10, unidad: 'PZA', descripcion: 'SOLDADURA 7018 - 3/32'})" class="text-[10px] bg-white hover:bg-indigo-100 border border-slate-300 px-2 py-0.5 rounded font-semibold">+10 Sold. 7018 3/32</button>
+              <button type="button" onclick="addYauItemRow({cantidad: 1, unidad: 'PZA', descripcion: 'DISCO DE CORTE 4 1/2 X 1/8 X 7/8'})" class="text-[10px] bg-white hover:bg-indigo-100 border border-slate-300 px-2 py-0.5 rounded font-semibold">+Disco Corte 4 1/2</button>
+              <button type="button" onclick="addYauItemRow({cantidad: 1, unidad: 'PZA', descripcion: 'DISCO DE DESBASTE 4 1/2 X 1/4 X 7/8'})" class="text-[10px] bg-white hover:bg-indigo-100 border border-slate-300 px-2 py-0.5 rounded font-semibold">+Disco Desbaste 4 1/2</button>
+              <button type="button" onclick="addYauItemRow({cantidad: 1, unidad: 'PZA', descripcion: 'VIDRIO CLARO PARA CARETA DE SOLDADOR'})" class="text-[10px] bg-white hover:bg-indigo-100 border border-slate-300 px-2 py-0.5 rounded font-semibold">+Vidrio Claro</button>
+              <button type="button" onclick="addYauItemRow({cantidad: 1, unidad: 'PZA', descripcion: 'SPRAY ANTICHISPAS'})" class="text-[10px] bg-white hover:bg-indigo-100 border border-slate-300 px-2 py-0.5 rounded font-semibold">+Spray Antichispas</button>
             </div>
           </div>
 
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="font-bold text-slate-800">Materiales Consumidos en este Vale</label>
-              <button type="button" onclick="addYauItemRow()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1 rounded font-medium">+ Renglón vacío</button>
+              <label class="font-bold text-slate-800">Materiales Consumidos en este Vale (Con autocompletado)</label>
+              <button type="button" onclick="addYauItemRow()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1 rounded font-medium">+ Renglón libre</button>
             </div>
             <div id="yauItemsContainer" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
           </div>
@@ -1070,6 +1120,59 @@
       appId: "1:845584504347:web:dc4f52552bda84b563cabe"
     };
 
+    // CATÁLOGO OFICIAL ESTANDARIZADO DE CONSUMIBLES DE YAUTEPEC (Evita duplicados por variación de escritura)
+    const DEFAULT_YAU_CATALOG = [
+      { nombre: "SOLDADURA 7018 - 1/8", unidad: "PZA" },
+      { nombre: "SOLDADURA 7018 - 3/32", unidad: "PZA" },
+      { nombre: "SOLDADURA 7018 - 5/32", unidad: "PZA" },
+      { nombre: "SOLDADURA 6010 - 1/8", unidad: "PZA" },
+      { nombre: "SOLDADURA DE MICROALAMBRE 1/16", unidad: "ROLLO" },
+      { nombre: "DISCO DE CORTE 4 1/2 X 1/8 X 7/8", unidad: "PZA" },
+      { nombre: "DISCO DE CORTE 4 1/2 X 1/16 X 7/8", unidad: "PZA" },
+      { nombre: "DISCO DE DESBASTE 4 1/2 X 1/4 X 7/8", unidad: "PZA" },
+      { nombre: "DISCO DE DESBASTE 4 1/2 X 1/8 X 7/8", unidad: "PZA" },
+      { nombre: "DISCO FLAPPER 4 1/2 X 7/8", unidad: "PZA" },
+      { nombre: "CARDA PLANA 4 1/2 X 7/8", unidad: "PZA" },
+      { nombre: "DISCO DE CORTE 7 X 1/16 X 7/8", unidad: "PZA" },
+      { nombre: "DISCO DE CORTE 7 X 0.98 X 7/8", unidad: "PZA" },
+      { nombre: "DISCO DE DESBASTE 7 1/4 X 7/8", unidad: "PZA" },
+      { nombre: "DISCO DE CORTE 14 X 1/8", unidad: "PZA" },
+      { nombre: "VIDRIO CLARO PARA CARETA DE SOLDADOR", unidad: "PZA" },
+      { nombre: "VIDRIO OSCURO DEL #11", unidad: "PZA" },
+      { nombre: "VIDRIO OSCURO PARA CARETA DE SOLDADOR", unidad: "PZA" },
+      { nombre: "MICA PARA CARETA FACIAL", unidad: "PZA" },
+      { nombre: "SPRAY ANTICHISPAS", unidad: "PZA" },
+      { nombre: "PAR DE FILTROS PARA MASCARILLA", unidad: "PAR" },
+      { nombre: "PUNTA PARA MALETIN MILLER 1/16", unidad: "PZA" },
+      { nombre: "TOBERA PARA MALETIN MILLER", unidad: "PZA" },
+      { nombre: "THINNER", unidad: "LITRO" },
+      { nombre: "ANTICONGELANTE", unidad: "LITRO" },
+      { nombre: "GUANTES DE LATEX PARA PINTAR", unidad: "PAR" },
+      { nombre: "CAJA NFS DE 1/2", unidad: "PZA" },
+      { nombre: "TAPADERA DE CAJA NFS", unidad: "PZA" },
+      { nombre: "CONTACTO DUPLEX 110V USO RUDO", unidad: "PZA" }
+    ];
+
+    const DEFAULT_YAU_SOLICITANTES = [
+      "JOSE AVILEZ OSORIO",
+      "ABRAHAM MARTINEZ DE LOS SANTOS",
+      "JUAN GARCIA CRUZ",
+      "CARLOS GUADALUPE CASTILLO ALVAREZ",
+      "ABIMAEL ANTUNES SANDOVAL",
+      "SAMUEL OMAR GREER BENAVIDES",
+      "FRANCISCO CABALLERO MIL",
+      "FRANCISCO JUAN GUTIERREZ REYES",
+      "EDGAR MALERVA CASTILLO",
+      "EDUARDO JAVIER PRIETO RODRIGUEZ",
+      "JOSE GUADALUPE VAZQUEZ REYES",
+      "ROBERTO SANCHEZ MORALES",
+      "CRISTIAN JAVIER MONTOYA ROMERO",
+      "EMILIO OSORIO CENTENO",
+      "SANTOS CANTOR DELGADO",
+      "JOVANNY ROSAS GARCIA",
+      "MOISES DIONICIO ALMAZAN"
+    ];
+
     const INITIAL_COMS = [
       {
         folio: "3942",
@@ -1254,55 +1357,14 @@
         folio: "547",
         fecha: "2026-11-18",
         area: "ALMACEN YAUTEPEC",
-        solicitante: "Juan García Cruz",
+        solicitante: "JUAN GARCIA CRUZ",
         proyecto: "9260226 - Taller Mecánico San Miguel",
         foto: "",
         rawOcr: "VALE 547 - 18/11/26 - JUAN GARCIA CRUZ",
         items: [
-          { cantidad: 1, unidad: "PZA", descripcion: "Spray Antichispas" },
-          { cantidad: 1, unidad: "PZA", descripcion: "Vidrio claro para careta de soldador" },
-          { cantidad: 1, unidad: "PZA", descripcion: "Vidrio oscuro del #11" }
-        ]
-      },
-      {
-        id: "YAU-546",
-        folio: "546",
-        fecha: "2026-11-18",
-        area: "ALMACEN YAUTEPEC",
-        solicitante: "José Avilez Osorio",
-        proyecto: "9260226 - Taller Mecánico San Miguel",
-        foto: "",
-        rawOcr: "VALE 546 - 18/11/26 - JOSE AVILEZ OSORIO",
-        items: [
-          { cantidad: 60, unidad: "PZAS", descripcion: "Soldadura 7018 - 1/8" }
-        ]
-      },
-      {
-        id: "YAU-545",
-        folio: "545",
-        fecha: "2026-11-18",
-        area: "ALMACEN YAUTEPEC",
-        solicitante: "Abimael Antunes Sandoval",
-        proyecto: "9260226 - Taller Mecánico San Miguel",
-        foto: "",
-        rawOcr: "VALE 545 - 18/11/26 - ABIMAEL ANTUNES SANDOVAL",
-        items: [
-          { cantidad: 80, unidad: "PZS", descripcion: "Soldadura 7018 - 1/8" },
-          { cantidad: 1, unidad: "PAR", descripcion: "Par de filtros para mascarilla" },
-          { cantidad: 17, unidad: "PZAS", descripcion: "Soldadura 7018 - 5/32" }
-        ]
-      },
-      {
-        id: "YAU-544",
-        folio: "544",
-        fecha: "2026-11-18",
-        area: "ALMACEN YAUTEPEC",
-        solicitante: "Samuel Omar Greer Benavides",
-        proyecto: "9260226 - Taller Mecánico San Miguel",
-        foto: "",
-        rawOcr: "VALE 544 - 18/11/26 - SAMUEL OMAR GREER BENAVIDES",
-        items: [
-          { cantidad: 20, unidad: "PZAS", descripcion: "Soldadura 7018 - 1/8" }
+          { cantidad: 1, unidad: "PZA", descripcion: "SPRAY ANTICHISPAS" },
+          { cantidad: 1, unidad: "PZA", descripcion: "VIDRIO CLARO PARA CARETA DE SOLDADOR" },
+          { cantidad: 1, unidad: "PZA", descripcion: "VIDRIO OSCURO DEL #11" }
         ]
       }
     ];
@@ -1321,8 +1383,9 @@
       movimientos: safeLoadStorage('anky_movs', INITIAL_MOVS),
       inventario: safeLoadStorage('anky_inv', INITIAL_INVENTARIO),
       yautepecVales: safeLoadStorage('anky_yau', INITIAL_YAUTEPEC_VALES),
+      yauCatalog: safeLoadStorage('anky_yau_catalog', DEFAULT_YAU_CATALOG),
       logs: safeLoadStorage('anky_logs', [
-        { fecha: new Date().toLocaleString(), usuario: "Sistema", accion: "Sistema ANKY inicializado con Consumos de Yautepec, Inventario Físico y Evidence ERP." }
+        { fecha: new Date().toLocaleString(), usuario: "Sistema", accion: "Sistema ANKY inicializado con Catálogo Estandarizado de Consumibles Yautepec." }
       ]),
       user: safeLoadStorage('anky_user', { nombre: "Luis (Almacén Cuernavaca)", rol: "Responsable Cuernavaca" })
     };
@@ -1342,6 +1405,7 @@
         localStorage.setItem('anky_movs', JSON.stringify(stripImagesForLocalBackup(state.movimientos)));
         localStorage.setItem('anky_inv', JSON.stringify(stripImagesForLocalBackup(state.inventario)));
         localStorage.setItem('anky_yau', JSON.stringify(stripImagesForLocalBackup(state.yautepecVales)));
+        localStorage.setItem('anky_yau_catalog', JSON.stringify(state.yauCatalog || DEFAULT_YAU_CATALOG));
         localStorage.setItem('anky_logs', JSON.stringify((state.logs || []).slice(0, 80)));
       } catch (err) {
         console.warn("Aviso: almacenamiento local lleno, limpiando caché local antiguo (datos a salvo en Firebase):", err);
@@ -1367,12 +1431,212 @@
       }
     }
 
-    // DESCARGA DIRECTA DE PDF ADJUNTO (CLIC ÚNICO DESDE LOGÍSTICA, MOVIMIENTOS O COMS)
+    // MOTOR DE ESTANDARIZACIÓN Y HOMOLOGACIÓN DE CONSUMIBLES Y SOLICITANTES YAUTEPEC
+    function normalizeUnitStandard(unitRaw) {
+      const u = (unitRaw || 'PZA').toUpperCase().trim();
+      if (/^(PZ|PZS|PZAS|PIEZA|PIEZAS)$/.test(u)) return "PZA";
+      if (/^(LT|LTS|LITRO|LITROS)$/.test(u)) return "LITRO";
+      if (/^(PAR|PARES)$/.test(u)) return "PAR";
+      if (/^(ROLLO|ROLLOS)$/.test(u)) return "ROLLO";
+      if (/^(JGO|JUEGO|JUEGOS)$/.test(u)) return "JUEGO";
+      if (/^(MT|MTS|METRO|METROS)$/.test(u)) return "METRO";
+      if (/^(KG|KGS|KILO|KILOS)$/.test(u)) return "KG";
+      return u || "PZA";
+    }
+
+    function normalizeSolicitanteStandard(nameRaw) {
+      const n = (nameRaw || '')
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!n) return "";
+      if (/ABRAM\s+MARTINEZ|ABRAHAM\s+MARTINEZ/.test(n)) return "ABRAHAM MARTINEZ DE LOS SANTOS";
+      if (/ABIMAEL\s+ANTUNE[SZ]/.test(n)) return "ABIMAEL ANTUNES SANDOVAL";
+      if (/EDUARDO\s+JAVIER\s+PRIETO|EDUARDO\s+JAVIER\s+CASTILLO/.test(n)) return "EDUARDO JAVIER PRIETO RODRIGUEZ";
+      if (/JOSE\s+GUADALUPE\s+VA[SZ]QUE[SZ]/.test(n)) return "JOSE GUADALUPE VAZQUEZ REYES";
+      if (/CH?RISTIAN\s+JAVIER\s+MONTOYA/.test(n)) return "CRISTIAN JAVIER MONTOYA ROMERO";
+      if (/SAMUEL\s+OMAR/.test(n)) return "SAMUEL OMAR GREER BENAVIDES";
+      if (/MO[IY]SES\s+DIONICIO/.test(n)) return "MOISES DIONICIO ALMAZAN";
+      return n;
+    }
+
+    function normalizeHandwrittenMaterial(rawLine) {
+      const clean = (rawLine || '')
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!clean) return "";
+
+      // Soldaduras
+      if (/7018/.test(clean) && /3\s*\/?\s*32|332/.test(clean)) return "SOLDADURA 7018 - 3/32";
+      if (/7018/.test(clean) && /5\s*\/?\s*32|532/.test(clean)) return "SOLDADURA 7018 - 5/32";
+      if (/7018/.test(clean) || (/SOLDADURA|SOLDA/.test(clean) && /1\s*\/?\s*8|18/.test(clean) && !/6010/.test(clean))) return "SOLDADURA 7018 - 1/8";
+      if (/6010/.test(clean)) return "SOLDADURA 6010 - 1/8";
+      if (/MICROALAMBRE/.test(clean)) return "SOLDADURA DE MICROALAMBRE 1/16";
+
+      // Discos 4 1/2
+      if (/FLAPPER/.test(clean)) return "DISCO FLAPPER 4 1/2 X 7/8";
+      if (/CARDA/.test(clean)) return "CARDA PLANA 4 1/2 X 7/8";
+      if (/DESBASTE/.test(clean) && /4\s*1\/2|41\/2/.test(clean) && /1\/8/.test(clean)) return "DISCO DE DESBASTE 4 1/2 X 1/8 X 7/8";
+      if (/DESBASTE/.test(clean) && /4\s*1\/2|41\/2/.test(clean)) return "DISCO DE DESBASTE 4 1/2 X 1/4 X 7/8";
+      if (/4\s*1\/2|41\/2/.test(clean) && /1\/16/.test(clean)) return "DISCO DE CORTE 4 1/2 X 1/16 X 7/8";
+      if (/4\s*1\/2|41\/2/.test(clean) && (/1\/8|1\/4|CORTE/.test(clean))) return "DISCO DE CORTE 4 1/2 X 1/8 X 7/8";
+
+      // Discos 7 y 14
+      if (/DESBASTE/.test(clean) && /7\s*1\/4|71\/4/.test(clean)) return "DISCO DE DESBASTE 7 1/4 X 7/8";
+      if (/0\.98/.test(clean)) return "DISCO DE CORTE 7 X 0.98 X 7/8";
+      if (/7\s*X\s*1\/16|71\/16|7X1\/16/.test(clean)) return "DISCO DE CORTE 7 X 1/16 X 7/8";
+      if (/14\s*X\s*1\/8|14X1\/8/.test(clean)) return "DISCO DE CORTE 14 X 1/8";
+
+      // Caretas, vidrios, EPP y consumibles taller
+      if (/ANTICHISPA|SPRAY/.test(clean)) return "SPRAY ANTICHISPAS";
+      if (/MICA/.test(clean) && /CARETA|FACIAL/.test(clean)) return "MICA PARA CARETA FACIAL";
+      if (/VIDRIO/.test(clean) && /CLARO/.test(clean) && /FACIAL/.test(clean)) return "VIDRIOS CLAROS PARA CARETA FACIAL";
+      if (/VIDRIO/.test(clean) && (/CLARO|CORTE/.test(clean))) return "VIDRIO CLARO PARA CARETA DE SOLDADOR";
+      if (/VIDRIO/.test(clean) && /#?\s*11/.test(clean)) return "VIDRIO OSCURO DEL #11";
+      if (/VIDRIO/.test(clean) && /OSCURO/.test(clean)) return "VIDRIO OSCURO PARA CARETA DE SOLDADOR";
+      if (/FILTRO/.test(clean) && /MASCARILLA/.test(clean)) return "PAR DE FILTROS PARA MASCARILLA";
+      if (/THIN+ER/.test(clean)) return "THINNER";
+      if (/ANTICONGELANTE/.test(clean)) return "ANTICONGELANTE";
+      if (/GUANTE/.test(clean) && /LATEX|PINTAR/.test(clean)) return "GUANTES DE LATEX PARA PINTAR";
+      if (/PUNTA/.test(clean) && /MILLER/.test(clean)) return "PUNTA PARA MALETIN MILLER 1/16";
+      if (/TO[BV]ERA/.test(clean) && /MALETIN/.test(clean)) return "TOBERA PARA MALETIN MILLER";
+
+      return clean.replace(/[^A-Z0-9\s\-\/"#\.]/g, '').trim();
+    }
+
+    function refreshYauCatalogSelectors() {
+      const mergedItemsMap = new Map();
+      (state.yauCatalog || DEFAULT_YAU_CATALOG).forEach(it => {
+        mergedItemsMap.set(it.nombre.toUpperCase(), { nombre: it.nombre.toUpperCase(), unidad: normalizeUnitStandard(it.unidad) });
+      });
+      state.yautepecVales.forEach(v => {
+        (v.items || []).forEach(it => {
+          const name = (it.descripcion || '').toUpperCase().trim();
+          if (name && !mergedItemsMap.has(name)) {
+            mergedItemsMap.set(name, { nombre: name, unidad: normalizeUnitStandard(it.unidad) });
+          }
+        });
+      });
+
+      const sortedCatalog = Array.from(mergedItemsMap.values()).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+      const datalistEl = document.getElementById('yauCatalogDatalist');
+      if (datalistEl) {
+        datalistEl.innerHTML = sortedCatalog.map(it => `<option value="${it.nombre}">Unidad: ${it.unidad}</option>`).join('');
+      }
+
+      const quickSelectEl = document.getElementById('quickCatalogSelect');
+      if (quickSelectEl) {
+        quickSelectEl.innerHTML = sortedCatalog.map(it => `<option value="${it.nombre}|||${it.unidad}">${it.nombre} (${it.unidad})</option>`).join('');
+      }
+
+      // Solicitantes estandarizados + históricos
+      const solSet = new Set(DEFAULT_YAU_SOLICITANTES);
+      state.yautepecVales.forEach(v => {
+        if (v.solicitante) solSet.add(v.solicitante.toUpperCase().trim());
+      });
+      const solDatalist = document.getElementById('yauSolicitantesDatalist');
+      if (solDatalist) {
+        solDatalist.innerHTML = Array.from(solSet).sort().map(s => `<option value="${s}"></option>`).join('');
+      }
+
+      // Renderizar lista en el administrador de catálogo si está abierto
+      const catListBox = document.getElementById('catalogListContainer');
+      if (catListBox) {
+        catListBox.innerHTML = sortedCatalog.map((it, idx) => `
+          <div class="px-3 py-2 flex items-center justify-between hover:bg-slate-50">
+            <div>
+              <span class="font-bold text-slate-900">${it.nombre}</span>
+              <span class="ml-2 px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">${it.unidad}</span>
+            </div>
+            <button type="button" onclick="removeCatalogItem('${it.nombre.replace(/'/g, "\\'")}')" class="text-red-500 hover:text-red-700 font-bold px-2">Quitar</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    window.openCatalogManagerModal = function() {
+      refreshYauCatalogSelectors();
+      openModal('catalogManagerModal');
+    };
+
+    window.addNewCatalogItem = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('newCatItemName').value.toUpperCase().trim();
+      const unit = normalizeUnitStandard(document.getElementById('newCatItemUnit').value);
+      if (!name) return;
+      const idx = state.yauCatalog.findIndex(x => x.nombre.toUpperCase() === name);
+      if (idx >= 0) state.yauCatalog[idx] = { nombre: name, unidad: unit };
+      else state.yauCatalog.unshift({ nombre: name, unidad: unit });
+      document.getElementById('newCatItemName').value = '';
+      persistState();
+    };
+
+    window.removeCatalogItem = function(name) {
+      state.yauCatalog = state.yauCatalog.filter(x => x.nombre.toUpperCase() !== name.toUpperCase());
+      persistState();
+    };
+
+    window.addSelectedCatalogItem = function() {
+      const val = document.getElementById('quickCatalogSelect')?.value || '';
+      const qty = parseFloat(document.getElementById('quickCatalogQty')?.value) || 1;
+      if (!val) return;
+      const [desc, unit] = val.split('|||');
+      // Si el primer renglón actual está vacío, lo reemplazamos en lugar de dejar uno en blanco
+      const rows = Array.from(document.querySelectorAll('.yau-item-row'));
+      if (rows.length === 1 && !rows[0].querySelector('.yau-desc').value.trim()) {
+        rows[0].remove();
+      }
+      addYauItemRow({ cantidad: qty, unidad: unit || 'PZA', descripcion: desc });
+      document.getElementById('quickCatalogQty').value = 1;
+    };
+
+    window.standardizeAllExistingYautepec = async function() {
+      if (!state.yautepecVales.length) return;
+      if (!confirm("Esta acción homologará automáticamente los nombres repetidos de materiales (ej. variantes de discos, soldaduras, thinner, vidrios), unificará unidades (LITROS → LITRO) y corregirá nombres duplicados de solicitantes en todos tus vales guardados. ¿Continuar?")) return;
+
+      let updatedCount = 0;
+      for (const vale of state.yautepecVales) {
+        let changed = false;
+        const stdSol = normalizeSolicitanteStandard(vale.solicitante);
+        if (stdSol && stdSol !== vale.solicitante) {
+          vale.solicitante = stdSol;
+          changed = true;
+        }
+        (vale.items || []).forEach(it => {
+          const stdDesc = normalizeHandwrittenMaterial(it.descripcion);
+          const stdUnit = normalizeUnitStandard(it.unidad);
+          if (stdDesc && stdDesc !== it.descripcion) {
+            it.descripcion = stdDesc;
+            changed = true;
+          }
+          if (stdUnit && stdUnit !== it.unidad) {
+            it.unidad = stdUnit;
+            changed = true;
+          }
+        });
+        if (changed) {
+          updatedCount++;
+          if (db) {
+            await setDoc(doc(db, "consumos_yautepec", vale.id), vale).catch(console.error);
+          }
+        }
+      }
+
+      addAuditLog(`Estandarizó y unificó ${updatedCount} vale(s) de Consumos Yautepec.`);
+      persistState();
+      alert(`✅ Listo: Se estandarizaron ${updatedCount} vales y la tabla acumulada ya sumó todos los materiales equivalentes.`);
+    };
+
+    // DESCARGA DIRECTA DE PDF ADJUNTO
     window.downloadAttachedPdf = async function(url, filename = 'Documento_ANKY.pdf') {
       if (!url) return;
       const cleanName = filename.endsWith('.pdf') ? filename : `${filename}.pdf`;
       try {
-        // Si es enlace de Cloudinary, forzamos el flag fl_attachment para descarga directa inmediata
         let targetUrl = url;
         if (targetUrl.includes('res.cloudinary.com') && targetUrl.includes('/upload/') && !targetUrl.includes('/fl_attachment')) {
           targetUrl = targetUrl.replace('/upload/', '/upload/fl_attachment/');
@@ -1389,7 +1653,6 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
       } catch (err) {
-        // Si el servidor externo bloquea descarga por fetch CORS, abre el enlace en pestaña nueva
         window.open(url, '_blank', 'noopener,noreferrer');
       }
     };
@@ -1499,7 +1762,7 @@
     }
 
     // =========================================================================
-    // MÓDULO CONSUMOS DE YAUTEPEC: OCR AUTOMÁTICO + ROTACIÓN + DICCIONARIO ANKY
+    // MÓDULO CONSUMOS DE YAUTEPEC: OCR AUTOMÁTICO + ROTACIÓN + CATÁLOGO
     // =========================================================================
     function compressAndAutoOrientVale(file) {
       return new Promise((resolve) => {
@@ -1551,17 +1814,6 @@
       });
     }
 
-    function normalizeHandwrittenMaterial(rawLine) {
-      const clean = rawLine.toLowerCase();
-      if (/antichispa|spray/i.test(clean)) return "Spray Antichispas";
-      if (/claro|careta/i.test(clean)) return "Vidrio claro para careta de soldador";
-      if (/oscuro|#\s*11|11/i.test(clean) && /vidrio|careta|osc/i.test(clean)) return "Vidrio oscuro del #11";
-      if (/filtro|mascarilla/i.test(clean)) return "Par de filtros para mascarilla";
-      if (/7018/i.test(clean) && /5\s*\/?\s*32|532/i.test(clean)) return "Soldadura 7018 - 5/32";
-      if (/7018|soldadura|solda/i.test(clean)) return "Soldadura 7018 - 1/8";
-      return rawLine.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s\-\/"#\.]/g, '').trim();
-    }
-
     function parseYautepecOcrText(rawText) {
       const lines = rawText.split('\n').map(l => l.trim()).filter(l => l.length > 1);
 
@@ -1572,7 +1824,9 @@
       let solicitante = "";
       const solBlock = rawText.match(/SOLICITANTE[:\s]+([A-ZÁÉÍÓÚÑ\s]{5,40})/i);
       if (solBlock) {
-        solicitante = solBlock[1].split('\n')[0].replace(/AREA|DEPARTAMENTO|COMMEX|MIERCOLES|JUEVES|VIERNES|LUNES|MARTES|SABADO/gi, '').trim();
+        solicitante = normalizeSolicitanteStandard(
+          solBlock[1].split('\n')[0].replace(/AREA|DEPARTAMENTO|COMMEX|MIERCOLES|JUEVES|VIERNES|LUNES|MARTES|SABADO/gi, '').trim()
+        );
       }
 
       let proyecto = "9260226 - Taller Mecánico San Miguel";
@@ -1581,26 +1835,29 @@
       }
 
       const items = [];
-      const rowRegex = /^(\d{1,3})\s*[-.\s]*(PZAS?|PZS?|PZ|PAR(?:ES)?|KG|MTS?|ROLLO|JUEGO|CAJA)?\s+(.{3,})$/i;
+      const rowRegex = /^(\d{1,3})\s*[-.\s]*(PZAS?|PZS?|PZ|PAR(?:ES)?|KG|MTS?|ROLLO|JUEGO|CAJA|LITROS?)?\s+(.{3,})$/i;
 
       lines.forEach(line => {
-        if (/VALE DE SALIDA|DATOS DEL SOLICITANTE|MATERIAL SOLICITADO|CANTIDAD|DESCRIPCI[OÓ]N|FIRMAS|SUPERVISOR|AUTORIZACI[OÓ]N|COMMEX|ALMACEN YAUTEPEC|MIERCOLES|JUEVES|VIERNES|LUNES|MARTES|NOVIEMBRE/i.test(line)) {
+        if (/VALE DE SALIDA|DATOS DEL SOLICITANTE|MATERIAL SOLICITADO|CANTIDAD|DESCRIPCI[OÓ]N|FIRMAS|SUPERVISOR|AUTORIZACI[OÓ]N|COMMEX|ALMACEN YAUTEPEC|MIERCOLES|JUEVES|VIERNES|LUNES|MARTES|NOVIEMBRE|DICIEMBRE/i.test(line)) {
           return;
         }
         const m = line.match(rowRegex);
         if (m) {
           const qty = parseFloat(m[1]) || 1;
-          const unit = (m[2] || 'PZA').toUpperCase();
           const desc = normalizeHandwrittenMaterial(m[3]);
+          const catMatch = (state.yauCatalog || DEFAULT_YAU_CATALOG).find(c => c.nombre === desc);
+          const unit = catMatch ? catMatch.unidad : normalizeUnitStandard(m[2]);
           if (desc.length >= 3) {
             items.push({ cantidad: qty, unidad: unit, descripcion: desc });
           }
-        } else if (/soldadura|spray|vidrio|filtro|disco|carda|guante|lente/i.test(line)) {
+        } else if (/soldadura|spray|vidrio|filtro|disco|carda|guante|lente|thinner|anticongelante/i.test(line)) {
           const numInLine = line.match(/\b(\d{1,3})\b/);
+          const desc = normalizeHandwrittenMaterial(line);
+          const catMatch = (state.yauCatalog || DEFAULT_YAU_CATALOG).find(c => c.nombre === desc);
           items.push({
             cantidad: numInLine ? parseFloat(numInLine[1]) : 1,
-            unidad: "PZA",
-            descripcion: normalizeHandwrittenMaterial(line)
+            unidad: catMatch ? catMatch.unidad : "PZA",
+            descripcion: desc
           });
         }
       });
@@ -1647,7 +1904,7 @@
         } catch (err) {
           console.error("Error leyendo imagen OCR:", err);
           progressBox.classList.add('hidden');
-          alert("No se pudo leer automáticamente la imagen, pero puedes capturar los renglones en el formulario.");
+          alert("No se pudo leer automáticamente la imagen, pero puedes capturar los renglones desde el catálogo.");
         }
       }
       event.target.value = "";
@@ -1691,20 +1948,31 @@
       }
     };
 
+    window.onYauDescInput = function(inputEl) {
+      const val = (inputEl.value || '').toUpperCase().trim();
+      const row = inputEl.closest('.yau-item-row');
+      if (!row) return;
+      const catMatch = (state.yauCatalog || DEFAULT_YAU_CATALOG).find(c => c.nombre.toUpperCase() === val);
+      if (catMatch) {
+        row.querySelector('.yau-unit').value = catMatch.unidad;
+      }
+    };
+
     window.addYauItemRow = function(item = { cantidad: 1, unidad: 'PZA', descripcion: '' }) {
       const container = document.getElementById('yauItemsContainer');
       const div = document.createElement('div');
       div.className = "grid grid-cols-12 gap-1.5 items-center yau-item-row";
       div.innerHTML = `
         <input type="number" step="any" placeholder="Cant." value="${item.cantidad}" class="col-span-2 border border-slate-300 rounded px-2 py-1.5 font-bold yau-qty" />
-        <input type="text" placeholder="Unidad" value="${item.unidad || 'PZA'}" class="col-span-2 border border-slate-300 rounded px-2 py-1.5 uppercase yau-unit" />
-        <input type="text" placeholder="Descripción del material consumido" value="${item.descripcion}" class="col-span-7 border border-slate-300 rounded px-2.5 py-1.5 yau-desc" />
+        <input type="text" placeholder="Unidad" value="${normalizeUnitStandard(item.unidad)}" class="col-span-2 border border-slate-300 rounded px-2 py-1.5 uppercase yau-unit" />
+        <input type="text" list="yauCatalogDatalist" oninput="onYauDescInput(this)" placeholder="Elige del catálogo o escribe..." value="${item.descripcion}" class="col-span-7 border border-slate-300 rounded px-2.5 py-1.5 uppercase font-medium yau-desc" />
         <button type="button" onclick="this.parentElement.remove()" class="col-span-1 text-red-500 font-bold text-center">✕</button>
       `;
       container.appendChild(div);
     };
 
     window.openYautepecModal = function(prefill = null) {
+      refreshYauCatalogSelectors();
       document.getElementById('yauForm').reset();
       document.getElementById('yauItemsContainer').innerHTML = '';
       const defaultDate = document.getElementById('yautepecUploadDate')?.value || new Date().toISOString().split('T')[0];
@@ -1747,23 +2015,38 @@
       e.preventDefault();
       const id = document.getElementById('yauId').value.trim() || `YAU-${Date.now()}`;
       const rows = Array.from(document.querySelectorAll('.yau-item-row'));
-      const items = rows.map(r => ({
-        cantidad: parseFloat(r.querySelector('.yau-qty').value) || 0,
-        unidad: (r.querySelector('.yau-unit').value || 'PZA').trim().toUpperCase(),
-        descripcion: r.querySelector('.yau-desc').value.trim()
-      })).filter(i => i.descripcion && i.cantidad > 0);
+      const items = rows.map(r => {
+        const rawDesc = r.querySelector('.yau-desc').value.trim();
+        const stdDesc = normalizeHandwrittenMaterial(rawDesc) || rawDesc.toUpperCase();
+        const stdUnit = normalizeUnitStandard(r.querySelector('.yau-unit').value);
+        return {
+          cantidad: parseFloat(r.querySelector('.yau-qty').value) || 0,
+          unidad: stdUnit,
+          descripcion: stdDesc
+        };
+      }).filter(i => i.descripcion && i.cantidad > 0);
 
       if (!items.length) {
         alert("Agrega al menos un material consumido en el vale.");
         return;
       }
 
+      // Auto-aprender artículos nuevos al catálogo para futuras capturas
+      items.forEach(it => {
+        if (!state.yauCatalog.some(c => c.nombre.toUpperCase() === it.descripcion)) {
+          state.yauCatalog.push({ nombre: it.descripcion, unidad: it.unidad });
+        }
+      });
+
+      const rawSol = document.getElementById('yauSolicitante').value.trim();
+      const stdSol = normalizeSolicitanteStandard(rawSol) || rawSol.toUpperCase();
+
       const newVale = {
         id,
         folio: document.getElementById('yauFolio').value.trim(),
         fecha: document.getElementById('yauFecha').value,
         area: document.getElementById('yauArea').value.trim() || 'ALMACEN YAUTEPEC',
-        solicitante: document.getElementById('yauSolicitante').value.trim(),
+        solicitante: stdSol,
         proyecto: document.getElementById('yauProyecto').value.trim(),
         foto: tempYauPhoto,
         rawOcr: document.getElementById('yauRawOcrText').value,
@@ -1807,6 +2090,29 @@
         : "text-xs px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50";
     };
 
+    window.copyYautepecTotalSummary = function() {
+      const dateFilter = document.getElementById('filterYauDate')?.value || '';
+      const vales = state.yautepecVales.filter(v => !dateFilter || v.fecha === dateFilter);
+      const grouped = {};
+      vales.forEach(v => {
+        (v.items || []).forEach(it => {
+          const stdDesc = normalizeHandwrittenMaterial(it.descripcion) || it.descripcion.toUpperCase().trim();
+          const stdUnit = normalizeUnitStandard(it.unidad);
+          const key = `${stdDesc}__${stdUnit}`;
+          if (!grouped[key]) grouped[key] = { descripcion: stdDesc, unidad: stdUnit, total: 0 };
+          grouped[key].total += parseFloat(it.cantidad) || 0;
+        });
+      });
+      const list = Object.values(grouped).sort((a, b) => b.total - a.total);
+      if (!list.length) return;
+      let txt = `*📊 ACUMULADO CONSUMOS YAUTEPEC (${dateFilter || 'General'})*\n\n`;
+      list.forEach(g => {
+        txt += `• *${g.total} ${g.unidad}* — ${g.descripcion}\n`;
+      });
+      navigator.clipboard.writeText(txt);
+      alert("✅ Lista total acumulada copiada al portapapeles.");
+    };
+
     window.exportYautepecCSV = function() {
       const dateFilter = document.getElementById('filterYauDate')?.value || '';
       const vales = state.yautepecVales.filter(v => !dateFilter || v.fecha === dateFilter);
@@ -1819,9 +2125,9 @@
       vales.forEach(v => {
         (v.items || []).forEach(it => {
           rows.push([
-            v.fecha, v.folio, it.cantidad, it.unidad,
-            `"${(it.descripcion || '').replace(/"/g, '""')}"`,
-            `"${(v.solicitante || '').replace(/"/g, '""')}"`,
+            v.fecha, v.folio, it.cantidad, normalizeUnitStandard(it.unidad),
+            `"${(normalizeHandwrittenMaterial(it.descripcion) || it.descripcion || '').replace(/"/g, '""')}"`,
+            `"${(normalizeSolicitanteStandard(v.solicitante) || v.solicitante || '').replace(/"/g, '""')}"`,
             `"${(v.proyecto || '').replace(/"/g, '""')}"`,
             `"${v.area}"`
           ].join(','));
@@ -1837,6 +2143,7 @@
     };
 
     function renderYautepec(q) {
+      refreshYauCatalogSelectors();
       const dateFilter = document.getElementById('filterYauDate')?.value || '';
       const valesFiltrados = state.yautepecVales.filter(v => {
         if (dateFilter && v.fecha !== dateFilter) return false;
@@ -1883,7 +2190,7 @@
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4 font-medium text-slate-700 whitespace-nowrap">${vale.fecha}</td>
             <td class="py-3 px-4 font-bold text-red-700 whitespace-nowrap">Vale #${vale.folio}</td>
-            <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${item.cantidad} <span class="text-[10px] font-normal text-slate-500">${item.unidad}</span></td>
+            <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${item.cantidad} <span class="text-[10px] font-normal text-slate-500">${normalizeUnitStandard(item.unidad)}</span></td>
             <td class="py-3 px-4 font-semibold text-slate-900">${item.descripcion}</td>
             <td class="py-3 px-4 text-slate-700">${vale.solicitante}</td>
             <td class="py-3 px-4 text-slate-500 text-[11px]">${vale.proyecto}</td>
@@ -1899,16 +2206,20 @@
         `).join('') : `<tr><td colspan="8" class="p-6 text-center text-xs text-slate-400">No hay consumos registrados en Yautepec con ese filtro.</td></tr>`;
       }
 
+      // Agrupación inteligente en el Control Total Acumulado (homologa variantes automáticamente)
       const totalBody = document.getElementById('yautepecTotalTableBody');
       if (totalBody) {
         const grouped = {};
         valesFiltrados.forEach(v => {
+          const stdSol = normalizeSolicitanteStandard(v.solicitante) || (v.solicitante || '').toUpperCase().trim();
           (v.items || []).forEach(it => {
-            const key = `${it.descripcion.toLowerCase().trim()}__${it.unidad.toUpperCase()}`;
+            const stdDesc = normalizeHandwrittenMaterial(it.descripcion) || (it.descripcion || '').toUpperCase().trim();
+            const stdUnit = normalizeUnitStandard(it.unidad);
+            const key = `${stdDesc}__${stdUnit}`;
             if (!grouped[key]) {
               grouped[key] = {
-                descripcion: it.descripcion,
-                unidad: it.unidad,
+                descripcion: stdDesc,
+                unidad: stdUnit,
                 total: 0,
                 vales: new Set(),
                 solicitantes: new Set()
@@ -1916,7 +2227,7 @@
             }
             grouped[key].total += parseFloat(it.cantidad) || 0;
             grouped[key].vales.add(`#${v.folio} (${v.fecha})`);
-            if (v.solicitante) grouped[key].solicitantes.add(v.solicitante);
+            if (stdSol) grouped[key].solicitantes.add(stdSol);
           });
         });
 
@@ -1924,7 +2235,7 @@
         totalBody.innerHTML = summaryList.length ? summaryList.map(g => `
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4 font-bold text-slate-900">${g.descripcion}</td>
-            <td class="py-3 px-4 text-slate-500">${g.unidad}</td>
+            <td class="py-3 px-4 text-slate-500 font-semibold">${g.unidad}</td>
             <td class="py-3 px-4">
               <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 font-bold text-sm">${g.total}</span>
             </td>
